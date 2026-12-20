@@ -105,16 +105,16 @@ return [
             'from' => 'Your Default From Number',
         ],
         'farazsms' => [
-            'url' => '188.0.240.110/services.jspd',
-            'username' => 'Your Username',
-            'password' => 'Your Password',
+            'url' => 'https://api.iranpayamak.com',
+            'apiKey' => 'Your Api Key',
             'from' => 'Your Default From Number',
+            'number_format' => 'english', // Or: 'persian'
         ],
         'farazsmspattern' => [
-            'url' => 'http://ippanel.com/patterns/pattern',
-            'username' => 'Your Username',
-            'password' => 'Your Password',
+            'url' => 'https://api.iranpayamak.com',
+            'apiKey' => 'Your Api Key',
             'from' => 'Your Default From Number',
+            'number_format' => 'english', // Or: 'persian'
         ],
         'smsgatewayme' => [
             'apiToken' => 'Your Api Token',

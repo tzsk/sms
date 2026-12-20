@@ -21,8 +21,8 @@ List of supported gateways:
 -   [Melipayamakpattern](https://www.melipayamak.com)
 -   [Smsir](https://www.sms.ir)
 -   [Tsms](http://www.tsms.ir)
--   [Farazsms](https://farazsms.com)
--   [Farazsmspattern](https://farazsms.com)
+-   [Farazsms](https://farazsms.com) ([API docs](https://docs.farazsms.com))
+-   [Farazsmspattern](https://farazsms.com) ([API docs](https://docs.farazsms.com))
 -   [SMS Gateway Me](https://smsgateway.me)
 -   [SmsGateWay24](https://smsgateway24.com/en)
 -   [Ghasedak](https://ghasedaksms.com/)
@@ -127,6 +127,39 @@ If you want to use Kavenegar, you must install the required composer library fir
 composer require kavenegar/php
 ```
 
+#### Farazsms or Farazsmspattern Configuration:
+
+Faraz SMS uses the official web service. Create an API key in the Faraz SMS panel, then set it as `apiKey`. Requests authenticate with the `Api-Key` header.
+
+```php
+'farazsms' => [
+    'url' => 'https://api.iranpayamak.com',
+    'apiKey' => 'Your Api Key',
+    'from' => 'Your Default From Number',
+    'number_format' => 'english', // Or: 'persian'
+],
+'farazsmspattern' => [
+    'url' => 'https://api.iranpayamak.com',
+    'apiKey' => 'Your Api Key',
+    'from' => 'Your Default From Number',
+    'number_format' => 'english', // Or: 'persian'
+],
+```
+
+Send a simple message with `farazsms`:
+
+```php
+sms()->via('farazsms')->send('this message')->to(['09120000000', '09120000001'])->dispatch();
+```
+
+Send a pattern message with `farazsmspattern`. The first line is the pattern code. Each following line is an attribute name and value:
+
+```php
+sms()->via('farazsmspattern')->send("code=SJ3FgPrE0C \n var1=1 \n var2=2")->to(['09120000000'])->dispatch();
+```
+
+Official API reference: [https://docs.farazsms.com](https://docs.farazsms.com)
+
 #### SMS Gateway Me Configuration:
 
 If you want to use SMS Gateway Me, you must install the required composer library first:
@@ -185,6 +218,8 @@ sms()->via('gateway')->send("this message")->from('Your From Number | Sender Val
 #Note: The first argument is always known as the pattern code.
 
 sms()->via('melipayamakpattern')->send("patterncode=123 \n arg1=name \n arg2=family")->to(['Number 1', 'Number 2'])->dispatch();
+
+sms()->via('farazsmspattern')->send("code=SJ3FgPrE0C \n var1=1 \n var2=2")->to(['09120000000'])->dispatch();
 
 ```
 
