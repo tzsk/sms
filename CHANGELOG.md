@@ -2,6 +2,10 @@
 
 All notable changes to `sms` will be documented in this file
 
+## Unreleased
+
+- Updated Farazsms and Farazsmspattern to the official Faraz SMS web service API with Api-Key authentication.
+
 ## 5.1.0
 
 - Farazsmspattern gateway added.
