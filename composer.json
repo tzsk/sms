@@ -40,7 +40,7 @@
         "larastan/larastan": "^3.0",
         "laravel/pint": "^1.18",
         "mediaburst/clockworksms": "^2.0",
-        "melipayamak/php": "^1.0.0",
+        "melipayamak/php": "^2",
         "orchestra/testbench": "^9.0|^10.0|^11.0",
         "pestphp/pest": "^3.0|^4.0",
         "pestphp/pest-plugin-arch": "^3.0|^4.0",
